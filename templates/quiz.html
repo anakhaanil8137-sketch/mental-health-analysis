@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Self-Care Quiz</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav>
+        <h2>MindCare</h2>
+        <a href="/">Home</a>
+    </nav>
+
+    <main>
+        {% if score is defined %}
+            <h1>Your Score: {{ score }}</h1>
+            {% if advice %}
+                <h2>Recommendations</h2>
+                <ul>
+                {% for item in advice %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+                </ul>
+            {% else %}
+                <p>No suggestions — keep it up!</p>
+            {% endif %}
+            <a href="/quiz"><button>Retake Quiz</button></a>
+        {% else %}
+            <h1>Self-Care Quiz</h1>
+            <form method="post" action="/analyze">
+                <label>Hours of sleep per night:
+                    <input type="number" name="sleep" min="0" max="24" required>
+                </label>
+                <br>
+                <label>Stress level (0-10):
+                    <input type="number" name="stress" min="0" max="10" required>
+                </label>
+                <br>
+                <label>Do you exercise regularly?</label>
+                <label><input type="radio" name="exercise" value="yes" checked> Yes</label>
+                <label><input type="radio" name="exercise" value="no"> No</label>
+                <br>
+                <label>Do you experience anxiety?</label>
+                <label><input type="radio" name="anxiety" value="no" checked> No</label>
+                <label><input type="radio" name="anxiety" value="yes"> Yes</label>
+                <br>
+                <label>Liters of water per day:
+                    <input type="number" name="water" min="0" step="0.1" required>
+                </label>
+                <br>
+                <label>Hours of screen time per day:
+                    <input type="number" name="screen" min="0" max="24" required>
+                </label>
+                <br>
+                <button type="submit">Analyze</button>
+            </form>
+        {% endif %}
+    </main>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mental Wellness Quiz</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <div class="background-animation"></div>
+
+    <section class="quiz-page">
+
+        <div class="quiz-card">
+
+            <h1>Mental Wellness Quiz</h1>
+
+            <form action="/analyze" method="POST">
+
+                <div class="input-group">
+                    <label>How many hours do you sleep daily?</label>
+                    <input type="number" name="sleep" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Stress level (1-10)</label>
+                    <input type="number" name="stress" min="1" max="10" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Do you exercise regularly?</label>
+
+                    <select name="exercise">
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Do you often feel anxious?</label>
+
+                    <select name="anxiety">
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Daily water intake (liters)</label>
+                    <input type="number" name="water" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Daily screen time (hours)</label>
+                    <input type="number" name="screen" required>
+                </div>
+
+                <button type="submit" class="analyze-btn">
+                    Analyze Mental Wellness
+                </button>
+
+            </form>
+
+            {% if score %}
+
+            <div class="result-card">
+
+                <h2>✨ Wellness Score: {{score}} / 100</h2>
+
+                <h3>Healthy Recommendations</h3>
+
+                <ul>
+                    {% for item in advice %}
+                        <li>{{item}}</li>
+                    {% endfor %}
+                </ul>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+</body>
+
+</html>
